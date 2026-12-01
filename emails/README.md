@@ -2,6 +2,10 @@
 
 Mailing-list emails for Riviera Maya Tech Builders, styled like rivieramaya.tech.
 
+## Welcome email
+
+`welcome.html` is the evergreen email for new sign-ups. It has no dates in it (it links to rivieramaya.tech/events), so it only needs editing when a channel link or chapter changes.
+
 ## Make a new one
 
 1. Copy `_template.html` to `emails/YYYY-MM-DD-chapter-event.html` (e.g. `2026-11-19-playa-built-in-paradise.html`).
