@@ -74,6 +74,29 @@ const MEETUPS = [
       { label: "Meetup", url: "https://www.meetup.com/riviera-maya-tech-builders/events/317413720" }
     ],
     recap: "/events#past-events"
+  },
+  {
+    title: "Built in Paradise – End-of-Year Edition",
+    chapter: "Playa del Carmen",
+    headline: "Built in Paradise: end-of-year edition",
+    note: "Playa del Carmen chapter · last meetup of 2026",
+    start: "2026-12-15T18:30:00-05:00",
+    end:   "2026-12-15T21:00:00-05:00",
+    time: "6:30 PM – 9:00 PM",
+    timeShort: "6:30 – 9 PM",
+    timeNote: "Two presentations, then networking",
+    venue: "Caribbean Paradise Boutique Hotel",
+    address: "5ta Avenida esq. Av. Constituyentes, Gonzalo Guerrero, 77710 Playa del Carmen, Q.R.",
+    price: "Free",
+    priceNote: "RSVP helps us pick the venue",
+    description: "The last meetup of 2026. Two real products, two builders, built right here in Riviera Maya: each presents what they're building and the challenges they face, then gets constructive feedback from the community. Networking follows, and drinks after for those who want to stay. The venue is provisional and may move to a larger spot on Fifth Avenue; we'll confirm the final location before the event.",
+    bring: [],
+    rsvp: "https://luma.com/ndlxr05i",
+    also: [
+      { label: "Meetup", url: "https://www.meetup.com/riviera-maya-tech-builders/events/317653028" },
+      { label: "Eventbrite", url: "https://www.eventbrite.com.mx/e/built-in-paradise-end-of-year-edition-tickets-2005670274783" }
+    ],
+    recap: "/events#past-events"
   }
 ];
 
