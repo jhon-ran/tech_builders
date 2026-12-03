@@ -97,6 +97,29 @@ const MEETUPS = [
       { label: "Eventbrite", url: "https://www.eventbrite.com.mx/e/built-in-paradise-end-of-year-edition-tickets-2005670274783" }
     ],
     recap: "/events#past-events"
+  },
+  {
+    title: "Beach Coworking & Networking",
+    chapter: "Puerto Morelos",
+    headline: "Beach coworking in Puerto Morelos",
+    note: "Puerto Morelos chapter · last coworking session of 2026",
+    start: "2026-12-08T11:00:00-05:00",
+    end:   "2026-12-08T16:00:00-05:00",
+    time: "11:00 AM – 4:00 PM",
+    timeShort: "11 AM – 4 PM",
+    timeNote: "Drop in anytime",
+    venue: "Día y Noche Beach Club",
+    address: "Av. Javier Rojo Gómez y Rafael E. Melgar, 77580 Puerto Morelos, Q.R.",
+    price: "Free",
+    priceNote: "RSVP required so we can arrange seating",
+    description: "A last-minute, relaxed coworking session by the Caribbean, and the last one of 2026. Bring your laptop, work on whatever you're building, and meet fellow developers, indie hackers and founders. No presentations, no pitches, no agenda. Food and drinks are sold on site (please order something to support the hosts), and loungers and daybeds can be rented if you want to stay longer.",
+    bring: ["Charged laptop", "Mobile hotspot (backup)", "Your ideas"],
+    rsvp: "https://luma.com/bfyn8l25",
+    also: [
+      { label: "Meetup", url: "https://www.meetup.com/riviera-maya-tech-builders/events/317679338" },
+      { label: "Eventbrite", url: "https://www.eventbrite.com.mx/e/beach-coworking-neworking-in-puerto-morelos-tickets-2005826424832" }
+    ],
+    recap: "/events#past-events"
   }
 ];
 
