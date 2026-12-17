@@ -1005,8 +1005,16 @@ footer a:hover { color: var(--sea); }
 .es-text h3 { margin: .2rem 0 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; }
 .es-text p { margin: 0; color: var(--sand-ink); max-width: 620px; }
 .event-soon .btn { flex-shrink: 0; min-height: 48px; gap: .45rem; }
+.ms-day.is-year { font-size: .95rem; letter-spacing: 0; }
+.es-when { flex-direction: column; gap: .1rem; line-height: 1; }
+.es-when .ms-mon { font-size: .75rem; font-weight: 800; letter-spacing: .08em; }
+.es-when .ms-day { font-weight: 800; color: var(--ink, #0f172a); }
+.es-where { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; font-weight: 600; color: #7c5e2a; }
+.es-actions { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.es-actions .link-arrow { font-size: .9rem; }
 @media (max-width: 767.98px) {
   .event-soon { flex-direction: column; align-items: stretch; gap: 1rem; padding: 1.4rem 1.25rem; }
   .es-icon { width: 52px; height: 52px; }
   .event-soon .btn { width: 100%; }
+  .es-actions { align-items: stretch; }
 }

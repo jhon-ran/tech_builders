@@ -125,9 +125,24 @@ const MEETUPS = [
 
 /* COMING_SOON — chapters with a meetup in the works but no date yet.
    Shown after the dated meetups as "date to be announced".
-   Remove the line once the meetup has a date and is in MEETUPS. */
+   Remove the line once the meetup has a date and is in MEETUPS.
+   Non-meetup events (kind: "event") can carry their own badge, tentative
+   month, text and buttons instead of the generic "Notify me" form. */
 const COMING_SOON = [
   // { chapter: "Playa del Carmen", title: "Playa del Carmen meetup" }
+  {
+    kind: "event",
+    title: "HackSargazo 2027",
+    chapter: "Cancún & Playa del Carmen",
+    headline: "HackSargazo: the first sargassum hackathon in the Mexican Caribbean",
+    badge: "HACKATHON",
+    mon: "FEB", year: "2027",
+    when: "February 2027 (tentative)",
+    meta: "Feb 2027 · tentative · pre-registration open",
+    text: "A free, in-person hackathon where multidisciplinary teams build tech prototypes to tackle sargassum, co-organized with Women Techmakers Quintana Roo. We're calling for allies, sponsors and participants.",
+    cta: { label: "Pre-register", url: "https://hacksargazo.com/" },
+    alt: { label: "Become an ally or sponsor", url: "mailto:hola@rivieramaya.tech?subject=HackSargazo%202027" }
+  }
 ];
 
 (function renderMeetups() {
@@ -219,10 +234,18 @@ const COMING_SOON = [
     hero = `
       <div class="meetup-strip is-multi">
         <div class="ms-head ms-head-multi">
-          <span class="ms-badge">${svg(I.cal, 12, 2.4)} UPCOMING MEETUPS</span>
+          <span class="ms-badge">${svg(I.cal, 12, 2.4)} ${heroItems.some((e) => e.kind === "event") ? "COMING UP" : "UPCOMING MEETUPS"}</span>
           <a class="ms-all" href="/events">All events</a>
         </div>
-        ${heroItems.map((e) => e.tba ? `
+        ${heroItems.map((e) => e.tba && e.kind === "event" ? `
+        <div class="ms-item is-tba">
+          <div class="ms-date"><span class="ms-mon">${esc(e.mon)}</span><span class="ms-day is-year">${esc(e.year)}</span></div>
+          <div class="ms-info">
+            <span class="ms-title">${esc(e.title)}</span>
+            <span class="ms-meta">${esc(e.meta)}</span>
+          </div>
+          <a class="btn-rsvp btn-rsvp-sm" href="${esc(e.cta.url)}" ${ext} aria-label="${esc(e.cta.label)} for ${esc(e.title)}">${esc(e.cta.label)}</a>
+        </div>` : e.tba ? `
         <div class="ms-item is-tba">
           <div class="ms-date ms-date-empty" aria-hidden="true">${svg(I.calPlus, 22, 1.8)}</div>
           <div class="ms-info">
@@ -249,7 +272,20 @@ const COMING_SOON = [
   // Per-page heading text: data-none / data-one ("event" = use the event's headline) / data-many
   const setHeading = (key, fallback) => { if (heading) heading.textContent = heading.dataset[key] || fallback; };
   let body;
-  const soonCards = soon.map((e) => `
+  const soonCards = soon.map((e) => e.kind === "event" ? `
+      <article class="event-soon is-event">
+        <div class="es-icon es-when" aria-hidden="true"><span class="ms-mon">${esc(e.mon)}</span><span class="ms-day is-year">${esc(e.year)}</span></div>
+        <div class="es-text">
+          <span class="ms-badge">${esc(e.badge)} · ${esc(e.when).toUpperCase()}</span>
+          <h3>${esc(e.title)}</h3>
+          <p>${esc(e.text)}</p>
+          <span class="es-where">${svg(I.pin, 16)} ${esc(e.chapter)} · venue to be confirmed</span>
+        </div>
+        <div class="es-actions">
+          <a class="btn cta" href="${esc(e.cta.url)}" ${ext}>${esc(e.cta.label)} ${svg(I.arrow, 16, 2.2)}</a>
+          ${e.alt ? `<a class="link-arrow" href="${esc(e.alt.url)}">${esc(e.alt.label)} ${svg(I.arrow, 16, 2.2)}</a>` : ""}
+        </div>
+      </article>` : `
       <article class="event-soon">
         <div class="es-icon" aria-hidden="true">${svg(I.calPlus, 28, 1.8)}</div>
         <div class="es-text">
@@ -276,6 +312,7 @@ const COMING_SOON = [
     if (total === 1) {
       const useEvent = heading && heading.dataset.one === "event";
       if (useEvent && upcoming.length === 1) heading.textContent = upcoming[0].headline;
+      else if (soon.length === 1 && soon[0].kind === "event") { if (heading) heading.textContent = useEvent ? soon[0].headline : "Coming up"; }
       else if (!useEvent) setHeading("one", heading ? heading.textContent : "");
     } else setHeading("many", heading ? heading.textContent : "");
     body = upcoming.map((e) => `
