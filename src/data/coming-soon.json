@@ -1,0 +1,23 @@
+[
+  {
+    "id": "hacksargazo-2027",
+    "kind": "event",
+    "title": "HackSargazo 2027",
+    "chapter": "Cancún & Playa del Carmen",
+    "headline": "HackSargazo: the first sargassum hackathon in the Mexican Caribbean",
+    "badge": "HACKATHON",
+    "mon": "FEB",
+    "year": "2027",
+    "when": "February 2027 (tentative)",
+    "meta": "Feb 2027 · tentative · pre-registration open",
+    "text": "A free, in-person hackathon where multidisciplinary teams build tech prototypes to tackle sargassum, co-organized with Women Techmakers Quintana Roo. We're calling for allies, sponsors and participants.",
+    "cta": {
+      "label": "Pre-register",
+      "url": "https://hacksargazo.com/"
+    },
+    "alt": {
+      "label": "Become an ally or sponsor",
+      "url": "mailto:hola@rivieramaya.tech?subject=HackSargazo%202027"
+    }
+  }
+]

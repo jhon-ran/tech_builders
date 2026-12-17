@@ -1,0 +1,19 @@
+---
+// Puts the events from src/data/*.json on the page for assets/meetups.js,
+// which renders them in the browser (past events drop off by date).
+import { getCollection } from "astro:content";
+import rawEvents from "../data/events.json";
+import rawSoon from "../data/coming-soon.json";
+
+const meetups = (await getCollection("events")).map((e) => e.data);
+const comingSoon = (await getCollection("comingSoon")).map((e) => e.data);
+
+// The JSON loader skips entries without an id instead of failing: fail the build instead.
+if (meetups.length !== rawEvents.length || comingSoon.length !== rawSoon.length) {
+  throw new Error("Every entry in src/data/events.json and coming-soon.json needs a unique \"id\".");
+}
+
+const json = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
+const code = `window.RMTB_MEETUPS = ${json(meetups)};\n  window.RMTB_COMING_SOON = ${json(comingSoon)};`;
+---
+<script is:inline set:html={code}></script>
